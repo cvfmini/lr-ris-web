@@ -1,0 +1,38 @@
+## .NET Core
+bin/
+obj/
+*.user
+*.userosscache
+*.suo
+*.userprefs
+.vs/
+backend/appsettings.Development.json
+backend/appsettings.Production.json
+
+## Node & Web
+node_modules/
+dist/
+dist-ssr/
+*.local
+frontend/.env
+frontend/.env.*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+## IDE & Editors
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.swp
+*.swo
+
+## OS files
+Thumbs.db
+[Ee]xcludes
+*.orig
+.DS_Store
