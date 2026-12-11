@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Tatenergo KIP Web API · REST Endpoints</title>
+  <style>
+    body {
+      background-color: #fafafa;
+      color: #3b4151;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 30px;
+      margin: 0;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: white;
+      border: 1px solid #dcdcdc;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      padding: 24px;
+    }
+    .api-header {
+      border-bottom: 2px solid #e1e4e8;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+    }
+    .api-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: #1f2937;
+      margin: 0;
+    }
+    .api-version {
+      background: #7d8492;
+      color: white;
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 12px;
+      font-weight: bold;
+      vertical-align: middle;
+      margin-left: 8px;
+    }
+    .api-desc {
+      color: #6b7280;
+      font-size: 14px;
+      margin-top: 6px;
+    }
+    .endpoint {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      border: 1px solid transparent;
+      font-family: monospace;
+      font-size: 14px;
+    }
+    .method {
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-weight: bold;
+      color: white;
+      min-width: 60px;
+      text-align: center;
+      font-size: 12px;
+    }
+    .get { background-color: #ebf5fb; border-color: #61affe; }
+    .get .method { background-color: #61affe; }
+    .post { background-color: #e8f8f5; border-color: #49cc90; }
+    .post .method { background-color: #49cc90; }
+    .patch { background-color: #fef9e7; border-color: #fca130; }
+    .patch .method { background-color: #fca130; }
+    .path { font-weight: bold; color: #3b4151; }
+    .summary { margin-left: auto; color: #6b7280; font-family: sans-serif; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="api-header">
+      <span class="api-title">Tatenergo KIP Web API</span>
+      <span class="api-version">v1.0.0</span>
+      <p class="api-desc">Информационная система управления поверкой средств измерений КИПиА · Казанская ТЭЦ-1 (ЛР7-ЛР8, ЛР11)</p>
+    </div>
+
+    <h3>Аутентификация и персонал</h3>
+    <div class="endpoint post">
+      <span class="method">POST</span>
+      <span class="path">/api/auth/login</span>
+      <span class="summary">Аутентификация персонала и выдача JWT Bearer токена</span>
+    </div>
+    <div class="endpoint get">
+      <span class="method">GET</span>
+      <span class="path">/api/auth/me</span>
+      <span class="summary">Получение текущего профиля авторизованного пользователя</span>
+    </div>
+    <div class="endpoint get">
+      <span class="method">GET</span>
+      <span class="path">/api/auth/engineers</span>
+      <span class="summary">Справочник доступных инженеров-метрологов цеха КИПиА</span>
+    </div>
+
+    <h3>Заявки на поверку приборов КИПиА</h3>
+    <div class="endpoint get">
+      <span class="method">GET</span>
+      <span class="path">/api/instrument-requests</span>
+      <span class="summary">Получение реестра заявок с ролевой фильтрацией и фильтрами</span>
+    </div>
+    <div class="endpoint post">
+      <span class="method">POST</span>
+      <span class="path">/api/instrument-requests</span>
+      <span class="summary">Регистрация новой заявки диспетчером (201 Created)</span>
+    </div>
+    <div class="endpoint patch">
+      <span class="method">PATCH</span>
+      <span class="path">/api/instrument-requests/{id}/assignee</span>
+      <span class="summary">Назначение инженера-метролога (сохраняет статус New)</span>
+    </div>
+    <div class="endpoint patch">
+      <span class="method">PATCH</span>
+      <span class="path">/api/instrument-requests/{id}/status</span>
+      <span class="summary">Перевод статусов: New ➔ InProgress ➔ Closed / Cancelled</span>
+    </div>
+
+    <h3>Справочники и системный контроль</h3>
+    <div class="endpoint get">
+      <span class="method">GET</span>
+      <span class="path">/api/workshops</span>
+      <span class="summary">Справочник технологических цехов (Котельный, Турбинный и др.)</span>
+    </div>
+    <div class="endpoint get">
+      <span class="method">GET</span>
+      <span class="path">/health</span>
+      <span class="summary">Health Check: статус работоспособности сервера ("ok")</span>
+    </div>
+    <div class="endpoint get">
+      <span class="method">GET</span>
+      <span class="path">/info</span>
+      <span class="summary">Метаданные: студент Гайнуллин А.А., группа ТРИС-2-23</span>
+    </div>
+  </div>
+</body>
+</html>

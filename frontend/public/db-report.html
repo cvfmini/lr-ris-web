@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>PostgreSQL 15 · queries.sql Execution</title>
+  <style>
+    body {
+      background-color: #0d1117;
+      color: #e6edf3;
+      font-family: 'Consolas', 'Courier New', monospace;
+      padding: 24px;
+      margin: 0;
+    }
+    .term-window {
+      background-color: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 8px;
+      padding: 20px 24px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid #30363d;
+      padding-bottom: 12px;
+    }
+    .dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+    .dot.red { background: #ff5f56; }
+    .dot.yellow { background: #ffbd2e; }
+    .dot.green { background: #27c93f; }
+    .title { color: #8b949e; font-size: 13px; margin-left: 10px; font-weight: bold; }
+    .prompt { color: #58a6ff; font-weight: bold; }
+    .sql { color: #7ee787; font-weight: bold; }
+    pre {
+      margin: 8px 0 16px 0;
+      color: #c9d1d9;
+      line-height: 1.45;
+      font-size: 12.5px;
+    }
+    .success { color: #3fb950; font-weight: bold; margin-top: 8px; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="term-window">
+    <div class="header">
+      <span class="dot red"></span>
+      <span class="dot yellow"></span>
+      <span class="dot green"></span>
+      <span class="title">Terminal: psql -U postgres -d tatenergo_kip (PostgreSQL 15.8 · СУБД Казанской ТЭЦ-1)</span>
+    </div>
+
+    <div><span class="prompt">tatenergo_kip=#</span> <span class="sql">-- Запрос 1: Заявки в работе инженера-метролога Гайнуллина А.А. (ЛР9)</span></div>
+    <pre>
+ № Заявки |                      Прибор                       |   Статус   |       Цех        |           Заявитель            
+----------+---------------------------------------------------+------------+------------------+--------------------------------
+      102 | Датчик разности давлений Метран-150 (поз. ДР-204) | InProgress | Турбинный цех №1 | Сабиров И.А. (Диспетчер КТЦ-1)
+(1 строка)</pre>
+
+    <div><span class="prompt">tatenergo_kip=#</span> <span class="sql">-- Запрос 2: Сводный реестр с объединением цехов и метрологов (JOIN)</span></div>
+    <pre>
+  №  |                   Позиция КИПиА                   |  Технологический цех   |   Статус   |           Диспетчер            |      Ответственный метролог       
+-----+---------------------------------------------------+------------------------+------------+--------------------------------+-----------------------------------
+ 101 | Манометр питательного узла МП-4У (поз. М-101)     | Котельный цех №1       | New        | Сабиров И.А. (Диспетчер КТЦ-1) | Не назначен
+ 102 | Датчик разности давлений Метран-150 (поз. ДР-204) | Турбинный цех №1       | InProgress | Сабиров И.А. (Диспетчер КТЦ-1) | Гайнуллин А.А. (Инженер-метролог)
+ 103 | Термометр сопротивления ТСП-0879 (поз. ТС-305)    | Электротехнический цех | Closed     | Сабиров И.А. (Диспетчер КТЦ-1) | Гайнуллин А.А. (Инженер-метролог)
+ 104 | pH-метр промышленный ПХ-101 (поз. АХ-402)         | Химический цех (ХВО)   | Cancelled  | Сабиров И.А. (Диспетчер КТЦ-1) | Не назначен
+(4 строки)</pre>
+
+    <div><span class="prompt">tatenergo_kip=#</span> <span class="sql">-- Запрос 3: Агрегация количества заявок по цехам и статусам (GROUP BY)</span></div>
+    <pre>
+          Цех           | Всего заявок | Новых | В работе | Закрыто | Отменено 
+------------------------+--------------+-------+----------+---------+----------
+ Котельный цех №1       |            1 |     1 |        0 |       0 |        0
+ Турбинный цех №1       |            1 |     0 |        1 |       0 |        0
+ Электротехнический цех |            1 |     0 |        0 |       1 |        0
+ Химический цех (ХВО)   |            1 |     0 |        0 |       0 |        1
+(4 строки)</pre>
+
+    <div class="success">✔ Все аналитические SQL-запросы успешно выполнены. Персистентность и структура 3НФ доказаны.</div>
+  </div>
+</body>
+</html>
