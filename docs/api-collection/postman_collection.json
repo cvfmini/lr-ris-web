@@ -1,0 +1,144 @@
+{
+  "info": {
+    "_postman_id": "b3e0c812-7fa1-49b8-a725-kip2026collection",
+    "name": "КИПиА ТЭЦ-1 · REST API (ЛР8)",
+    "description": "Коллекция запросов для проверки жизненного цикла заявок на поверку приборов КИПиА",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Авторизация диспетчера",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"dispatcher1\",\n  \"password\": \"Kip2026!Disp\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/auth/login",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "auth", "login"]
+        }
+      }
+    },
+    {
+      "name": "2. Список цехов (Workshops)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:5000/api/workshops",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "workshops"]
+        }
+      }
+    },
+    {
+      "name": "3. Реестр заявок (GET)",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{jwt_token}}" }
+        ],
+        "url": {
+          "raw": "http://localhost:5000/api/instrument-requests?status=New",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "instrument-requests"],
+          "query": [{ "key": "status", "value": "New" }]
+        }
+      }
+    },
+    {
+      "name": "4. Создание заявки (POST 201)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{jwt_token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Манометр МП-4У поз. М-105\",\n  \"workshopId\": 1,\n  \"description\": \"Периодическая калибровка образцовым прессом\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/instrument-requests",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "instrument-requests"]
+        }
+      }
+    },
+    {
+      "name": "5. Назначение метролога (PATCH 200)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{jwt_token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"assigneeUserId\": 2\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/instrument-requests/1/assignee",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "instrument-requests", "1", "assignee"]
+        }
+      }
+    },
+    {
+      "name": "6. Взять в работу (PATCH 200 InProgress)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{jwt_token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"newStatus\": \"InProgress\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/instrument-requests/1/status",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "instrument-requests", "1", "status"]
+        }
+      }
+    },
+    {
+      "name": "7. Завершить поверку (PATCH 200 Closed)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{jwt_token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"newStatus\": \"Closed\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/instrument-requests/1/status",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "instrument-requests", "1", "status"]
+        }
+      }
+    }
+  ]
+}
